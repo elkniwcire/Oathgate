@@ -4,6 +4,10 @@ param([Parameter(Mandatory)][string]$Workspace,[switch]$LibraryOnly)
 $ErrorActionPreference='Stop';$ProgressPreference='SilentlyContinue';$WarningPreference='SilentlyContinue'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
 [Console]::InputEncoding=New-Object Text.UTF8Encoding($false)
+# Keep Windows PowerShell's compiler away from the WinUI runtime DLLs.
+$Workspace = (Resolve-Path -LiteralPath $Workspace).ProviderPath
+Set-Location -LiteralPath (Join-Path $Workspace 'src')
+[Environment]::CurrentDirectory = $PWD.ProviderPath
 foreach($name in @('Core','Steam','Artwork','Removal','Library','Settings','Preparation','Workflow')){Import-Module (Join-Path $Workspace ('src\SteamNite.'+$name+'.psm1')) -Force}
 Import-Module (Join-Path $Workspace 'src\SteamNite.Storage.psm1')
 $script:data=if($LibraryOnly){Get-OathgateDataDirectory}else{Initialize-OathgateStorage -LegacyDirectory (Join-Path $Workspace 'data')};$script:settingsPath=Join-Path $script:data 'settings.json'

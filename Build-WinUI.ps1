@@ -1,4 +1,4 @@
-﻿param([ValidateSet('Debug','Release')][string]$Configuration='Release', [ValidatePattern('^\d+\.\d+\.\d+(-[A-Za-z0-9.-]+)?$')][string]$Version='0.3.0-preview')
+﻿param([ValidateSet('Debug','Release')][string]$Configuration='Release', [ValidatePattern('^\d+\.\d+\.\d+(-[A-Za-z0-9.-]+)?$')][string]$Version='0.3.1-preview')
 $ErrorActionPreference='Stop'
 & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Build.ps1') -OutputName SteamNite.Workflow.exe
 if($LASTEXITCODE -ne 0){throw 'The workflow host could not be built. Close any open workflow dialog before rebuilding.'}

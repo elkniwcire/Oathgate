@@ -1,4 +1,4 @@
-﻿param([ValidatePattern('^\d+\.\d+\.\d+(-[A-Za-z0-9.-]+)?$')][string]$Version='0.3.0-preview', [switch]$SkipBuild)
+﻿param([ValidatePattern('^\d+\.\d+\.\d+(-[A-Za-z0-9.-]+)?$')][string]$Version='0.3.1-preview', [switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'tools\PublicSource.ps1')
 Assert-PublicSourceClean @(Get-PublicSourceFiles $PSScriptRoot)

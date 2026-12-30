@@ -5,6 +5,10 @@ try{
     if($Fixture){
         @{Games=@(@{Id='fixture:one';Title='Fixture game';Platform='GOG';InstallState='Installed';SteamSyncStatus='Not synced';ArtworkStatus='Not linked';NeedsAttention=$true;CoverPath='';HeroPath='';AttentionDetail='Not in Steam';Method='Fixture';InstallPath='C:\Fixture';Ignored=$false});Profiles=@();ProfileLabel='No account';Notices=@('Fixture data');ScannedAt=[datetime]::UtcNow.ToString('o')}|ConvertTo-Json -Depth 8 -Compress;exit 0
     }
+    # Keep Windows PowerShell's compiler away from the WinUI runtime DLLs.
+    $Workspace = (Resolve-Path -LiteralPath $Workspace).ProviderPath
+    Set-Location -LiteralPath (Join-Path $Workspace 'src')
+    [Environment]::CurrentDirectory = $PWD.ProviderPath
     Import-Module (Join-Path $Workspace 'src\SteamNite.Core.psm1') -Force
     Import-Module (Join-Path $Workspace 'src\SteamNite.Steam.psm1') -Force
     Import-Module (Join-Path $Workspace 'src\SteamNite.Artwork.psm1') -Force
